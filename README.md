@@ -22,11 +22,11 @@ Relevo makes your agent summarize a project in a `CONTEXT_PACK.md` of at most 12
 - A POSIX shell for the checker. On Windows, Git Bash (part of Git for Windows) or WSL.
 
 ## Installation
-Run from your project root and replace `TU_USUARIO` with the repo owner.
+Run from your project root and replace `Ja5vii` with the repo owner.
 
 ### Linux and macOS
 ```sh
-git clone https://github.com/TU_USUARIO/relevo.git /tmp/relevo
+git clone https://github.com/Ja5vii/relevo.git /tmp/relevo
 mkdir -p scripts
 cp -i /tmp/relevo/AGENTS.md /tmp/relevo/CONTEXT_PACK.md .
 cp -i /tmp/relevo/scripts/check.sh scripts/
@@ -34,7 +34,7 @@ cp -i /tmp/relevo/scripts/check.sh scripts/
 
 ### Windows (PowerShell)
 ```powershell
-git clone https://github.com/TU_USUARIO/relevo.git "$env:TEMP\relevo"
+git clone https://github.com/Ja5vii/relevo.git "$env:TEMP\relevo"
 New-Item -ItemType Directory -Force scripts | Out-Null
 foreach ($f in "AGENTS.md", "CONTEXT_PACK.md", "scripts\check.sh") {
   if (Test-Path $f) { Write-Host "Already exists, skipped: $f" }
