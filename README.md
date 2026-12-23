@@ -4,6 +4,8 @@
 
 Relevo hace que tu agente resuma el proyecto en un `CONTEXT_PACK.md` de máximo 120 líneas, para que la siguiente sesión (u otro agente) continúe sin adivinar.
 
+![Flujo: el agente lee el repo, escribe el context pack y check.sh lo valida](docs/img/sistema.png)
+
 ## Qué incluye
 | Archivo | Para qué sirve |
 |---|---|
@@ -13,12 +15,14 @@ Relevo hace que tu agente resuma el proyecto en un `CONTEXT_PACK.md` de máximo 
 | `LICENSE`, `NOTICE` | Licencia Apache-2.0 y atribución |
 
 ## Requisitos
-- Git y un shell POSIX (Linux, macOS, WSL o Git Bash en Windows).
+- Git.
 - Un agente de código con acceso a los archivos de tu proyecto.
+- Un shell POSIX para el verificador. En Windows, Git Bash (incluido en Git for Windows) o WSL.
 
 ## Instalación
-Desde la raíz de tu proyecto (cambia `TU_USUARIO`):
+Ejecuta los comandos desde la raíz de tu proyecto y cambia `TU_USUARIO`.
 
+### Linux y macOS
 ```sh
 git clone https://github.com/TU_USUARIO/relevo.git /tmp/relevo
 mkdir -p scripts
@@ -26,9 +30,18 @@ cp -i /tmp/relevo/AGENTS.md /tmp/relevo/CONTEXT_PACK.md .
 cp -i /tmp/relevo/scripts/check.sh scripts/
 ```
 
-`cp -i` pregunta antes de sobrescribir. Si ya tienes un `AGENTS.md`, responde `n` y añade a mano el contenido del de Relevo.
+### Windows (PowerShell)
+```powershell
+git clone https://github.com/TU_USUARIO/relevo.git "$env:TEMP\relevo"
+New-Item -ItemType Directory -Force scripts | Out-Null
+foreach ($f in "AGENTS.md", "CONTEXT_PACK.md", "scripts\check.sh") {
+  if (Test-Path $f) { Write-Host "Ya existe, no se copia: $f" }
+  else { Copy-Item "$env:TEMP\relevo\$f" $f }
+}
+```
+Para verificar, abre Git Bash en la carpeta del proyecto.
 
-Si el repo es privado, necesitas tener Git autenticado para clonarlo.
+En los tres sistemas: si ya tienes un `AGENTS.md`, no lo sobrescribas; añade a mano el contenido del de Relevo. Si el repo es privado, Git debe estar autenticado.
 
 ## Uso
 Pide a tu agente:
@@ -42,6 +55,10 @@ Si no lee `AGENTS.md` por sí solo, indícaselo. Revisa el resultado antes de da
 sh scripts/check.sh           # formato: líneas, SPDX y secciones
 sh scripts/check.sh --strict  # además, ningún campo PENDIENTE
 ```
+
+![Salida del verificador: modo normal correcto, modo estricto con pendientes](docs/img/verificacion.png)
+
+*Imagen generada a partir de la salida real en Linux.*
 
 Una plantilla recién instalada pasa el primero y falla el segundo. El verificador no comprueba que los datos sean ciertos: eso se revisa contra las fuentes citadas.
 
