@@ -1,46 +1,45 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<!-- Copyright 2026 J5 Studio & Ja5vii. Ver NOTICE. -->
+<!-- Copyright 2026 J5 Studio & Ja5vii. See NOTICE. -->
 # CONTEXT_PACK
 
-> ESTADO: PLANTILLA. No se ha recibido repo ni diseño.
-> Todo lo marcado PENDIENTE está sin verificar: no implementar a partir de ello.
+> TEMPLATE. Do not implement anything from fields marked PENDING.
 
-## 1. Objetivo del vertical slice
-- Slice: PENDIENTE
-- Entrada → salida observable: PENDIENTE
-- Criterio de aceptación: PENDIENTE
-- Fuera de alcance: PENDIENTE
+## 1. Vertical slice goal
+- Slice: PENDING
+- Observable input → output: PENDING
+- Acceptance criteria: PENDING
+- Out of scope: PENDING
 
-## 2. Contratos y tipos cerrados
-### Tipos e interfaces
-- PENDIENTE (nombre, ruta, firma)
+## 2. Closed contracts and types
+### Types and interfaces
+- PENDING (name, path, signature)
 
-### Protocolos y puertos
-| Servicio | Protocolo | Puerto | Fuente (archivo:línea) |
+### Protocols and ports
+| Service | Protocol | Port | Source (file:line) |
 |---|---|---|---|
-| PENDIENTE | PENDIENTE | PENDIENTE | PENDIENTE |
+| PENDING | PENDING | PENDING | PENDING |
 
 ### Timeouts
-| Operación | Conexión | Total | Fuente |
+| Operation | Connect | Total | Source |
 |---|---|---|---|
-| PENDIENTE | PENDIENTE | PENDIENTE | PENDIENTE |
+| PENDING | PENDING | PENDING | PENDING |
 
-### Políticas de RED
-- Entrada permitida: PENDIENTE
-- Salida permitida: PENDIENTE
-- TLS / autenticación: PENDIENTE
-- Reintentos y backoff: PENDIENTE
+### Network policies
+- Allowed inbound: PENDING
+- Allowed outbound: PENDING
+- TLS / authentication: PENDING
+- Retries and backoff: PENDING
 
-## 3. Decisiones tomadas
-| Decisión | Por qué | Alternativa descartada |
+## 3. Decisions
+| Decision | Why | Rejected alternative |
 |---|---|---|
-| PENDIENTE | PENDIENTE | PENDIENTE |
+| PENDING | PENDING | PENDING |
 
-## 4. Lista negra de este turno
-- Archivos o módulos intocables: PENDIENTE
-- Contratos congelados: PENDIENTE
-- Dependencias que no se añaden ni actualizan: PENDIENTE
+## 4. Do not touch this turn
+- Files or modules: PENDING
+- Frozen contracts: PENDING
+- Dependencies not to add or update: PENDING
 
-## 5. Próxima verificación
-- Comando: PENDIENTE
-- Resultado esperado: PENDIENTE
+## 5. Next verification
+- Command: PENDING
+- Expected result: PENDING
